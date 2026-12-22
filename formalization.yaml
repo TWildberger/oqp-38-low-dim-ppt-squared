@@ -1,0 +1,174 @@
+version: v0.4
+project:
+  name: 'Open Quantum Problem #38: Low-Dimensional, Diagonal-Unitary Covariant (Singh–Nechita), and Universal CCNR PPT-Squared Theorems'
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization of positive low-dimensional, structured
+    arbitrary-dimension, and universal realignment-ceiling theorems for Open Quantum Problem 38 (The
+    PPT-squared conjecture). Copies all nineteen upstream operator, entanglement-swapping, and
+    Choi-map definitions, all twelve upstream API theorems, and
+    OpenQuantumProblem38.ppt_squared_conjecture.variants.dim_two (PPTCompositionConjecture 2 2 2)
+    verbatim from FormalConjectures/OpenQuantumProblems/38.lean at google-deepmind/formal-conjectures
+    commit e67fd72ee1f47cc0f1056536be90f642ba124d55, and proves twenty public theorems in
+    comparator.json: (1) qubit and arbitrary-middle-dimension PPT map composition
+    (PPTCompositionConjecture 2 2 2, PPTSquareConjecture 2, PPTCompositionConjecture 2 b 2, sub-qubit
+    factoring, and qubit-outer entanglement swapping across arbitrary middle dimensions b, c),
+    (2) Singh & Nechita's (2022, Annales Henri Poincaré 23, 3311–3329, arXiv:2011.03809) arbitrary-
+    dimension PPT-squared theorem for all diagonal-unitary covariant (DUC / Choi-type) and conjugate
+    diagonal-unitary covariant (CDUC) PPT maps on M_d(C) for every d >= 0 (including d = 3 and the
+    open dimension d = 4), and (3) the universal all-dimension Computable Cross-Norm / Realignment
+    (CCNR) PPT-squared separability ceiling ||R(C_{Psi o Phi})||_* <= Re Tr(C_{Psi o Phi}).
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - quant-ph
+  - math-ph
+  msc2020:
+  - '81P40'
+  - '81P45'
+  - '15B57'
+  - '47L07'
+  - '68V20'
+sources:
+- title: 'The PPT² conjecture holds for all Choi-type maps'
+  authors:
+  - Satvik Singh
+  - Ion Nechita
+  type: paper
+  relationship: formalizes
+  id: https://arxiv.org/abs/2011.03809
+  location: 'Annales Henri Poincaré, Vol. 23, No. 9 (2022), pp. 3311–3329, Theorem 5.3'
+  note: >-
+    Proves that for every finite dimension d, the composition of any two PPT linear maps on M_d(C)
+    that are diagonal-unitary covariant (DUC) or conjugate diagonal-unitary covariant (CDUC) is
+    entanglement breaking.
+- title: 'The PPT-squared conjecture (Open Quantum Problem 38)'
+  authors:
+  - Matthias Christandl
+  type: web
+  relationship: formalizes
+  id: https://oqp.iqoqi.oeaw.ac.at/the-ppt-squared-conjecture
+  location: 'IQOQI Vienna Open Quantum Problems, Problem 38 (BIRS 12w5084, 2012)'
+  note: >-
+    Formulates the entanglement-swapping and PPT map composition conjectures, noting low-dimensional
+    positive cases alongside structured covariant families and open dimension d = 4.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/OpenQuantumProblems/38.lean
+  relationship: formalizes_conjecture_from
+  note: >-
+    Reuses all nineteen upstream definitions in namespace OpenQuantumProblem38 (Operator,
+    IsDensityMatrix, partialTransposeRight, IsPPT, IsSeparable, maximallyEntangledOperator,
+    bellState, partialTraceMiddle, jointState, swappedUnnormalized, successWeight, swappedState,
+    PPTSwappingConjecture, choiMatrix, IsCompletelyPositive, IsPPTMap, IsEntanglementBreaking,
+    PPTCompositionConjecture, PPTSquareConjecture), all twelve upstream API theorems, and
+    ppt_squared_conjecture.variants.dim_two verbatim from google-deepmind/formal-conjectures at
+    commit e67fd72ee1f47cc0f1056536be90f642ba124d55, and adds the arbitrary-dimension Singh–Nechita
+    covariant PPT² theorems (cited on line 47 of OpenQuantumProblems/38.lean) and the universal CCNR
+    realignment ceiling.
+status:
+  scope: >-
+    Complete unconditional proofs of all twenty comparator-selected theorems in OpenQuantumProblem38
+    over stock Mathlib v4.36.0 (0 placeholders, 0 custom axioms, 0 compiler trust escapes). The
+    unrestricted general-map qutrit case PPTCompositionConjecture 3 3 3 (which relies on projective
+    Bézout intersection for rank-4 3x3 PPT states), the high-dimensional counterexamples in
+    dimensions 10 and 21, and the open unrestricted dimension-4 case PPTCompositionConjecture 4 4 4
+    are outside the scope of this package (except insofar as singh_nechita_covariant and
+    ccnr_realignment_ceiling hold in all dimensions d including d = 3, 4, 10, 21).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via local compile-time Audit.lean axiom and
+      Challenge-vs-Solution declaration-skeleton parity check, check_comparator_parity.lean constant
+      AST check, and external leanchecker --fresh Solution kernel replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for verbatim definition and theorem-signature alignment with
+    FormalConjectures/OpenQuantumProblems/38.lean at google-deepmind/formal-conjectures commit
+    e67fd72ee1f47cc0f1056536be90f642ba124d55, zero Challenge-vs-Solution constant AST mismatches,
+    strict separation of the twenty comparator-selected public theorems from internal supporting
+    developments in OQP38Proofs.lean, OQP38PeresHorodecki.lean, and OQP38RealignmentCeiling.lean, and
+    standard axiom footprint [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: OpenQuantumProblem38
+  statements:
+  - source: 'Peres–Horodecki qubit PPT² theorem (FormalConjectures/OpenQuantumProblems/38.lean line 312 @ e67fd72ee1f47cc0f1056536be90f642ba124d55)'
+    lean: OpenQuantumProblem38.ppt_squared_conjecture.variants.dim_two
+    module: Solution
+    status: proved
+    note: >-
+      Unconditional proof matching FormalConjectures/OpenQuantumProblems/38.lean line 312 verbatim
+      (PPTCompositionConjecture 2 2 2).
+  - source: 'Qubit channel-square corollary (PPTSquareConjecture 2)'
+    lean: OpenQuantumProblem38.ppt_squared_conjecture.variants.channel_square_dim_two
+    module: Solution
+    status: proved
+    note: >-
+      Proves PPTSquareConjecture 2 from ppt_squared_conjecture.variants.dim_two.
+  - source: 'Arbitrary-middle-dimension qubit-outer PPT composition (PPTCompositionConjecture 2 b 2)'
+    lean: OpenQuantumProblem38.ppt_squared_conjecture.variants.two_outer
+    module: Solution
+    status: proved
+    note: >-
+      Proves PPTCompositionConjecture 2 b 2 for every natural number b >= 0 via Choi entanglement
+      swapping and two-qubit Peres–Horodecki separability.
+  - source: 'Sub-qubit wire factoring (a <= 1 or b <= 1 or c <= 1)'
+    lean: OpenQuantumProblem38.ppt_squared_conjecture.variants.subqubit
+    module: Solution
+    status: proved
+    note: >-
+      Proves PPTCompositionConjecture a b c whenever min(a, b, c) <= 1.
+  - source: 'Positive qubit-outer PPT entanglement swapping across arbitrary middle dimensions (b, c)'
+    lean: OpenQuantumProblem38.ppt_squared_conjecture.variants.swapping_two_outer
+    module: Solution
+    status: proved
+    note: >-
+      Resolves PPTSwappingConjecture positively for outer dimensions a = d = 2 and arbitrary finite
+      middle dimensions b, c.
+  - source: 'Singh & Nechita (2022), Ann. Henri Poincaré 23, 3311–3329, diagonal-unitary covariant PPT² theorem in all dimensions d'
+    lean: OpenQuantumProblem38.ppt_squared_conjecture.variants.singh_nechita_duc
+    module: Solution
+    status: proved
+    note: >-
+      Proves IsEntanglementBreaking (Psi.comp Phi) for any two diagonal-unitary covariant PPT maps on
+      M_d(C) across all finite dimensions d.
+  - source: 'Singh & Nechita (2022), Theorem 5.3, full {DUC, CDUC} x {DUC, CDUC} covariant PPT² theorem in all dimensions d'
+    lean: OpenQuantumProblem38.ppt_squared_conjecture.variants.singh_nechita_covariant
+    module: Solution
+    status: proved
+    note: >-
+      Extends singh_nechita_duc via matrix-transpose conjugation to all four {DUC, CDUC} x {DUC, CDUC}
+      combinations on M_d(C) for every finite dimension d.
+  - source: 'Universal all-dimension CCNR / Realignment PPT² separability ceiling'
+    lean: OpenQuantumProblem38.ppt_squared_conjecture.variants.ccnr_realignment_ceiling
+    module: Solution
+    status: proved
+    note: >-
+      Proves traceNorm (realign (choiMatrix (Psi.comp Phi))) <= (choiMatrix (Psi.comp Phi)).trace.re
+      for all finite dimensions (a, b, c) and all PPT maps Phi, Psi.
+  - source: 'Upstream OpenQuantumProblem38 API & swapping lemmas (12 theorems from FormalConjectures/OpenQuantumProblems/38.lean lines 89–245)'
+    lean: OpenQuantumProblem38.swappedUnnormalized_choiMatrix
+    module: Solution
+    status: proved
+    note: >-
+      Together with partialTransposeRight_involutive, isSeparable_kronecker, isPPT_of_isSeparable,
+      isDensityMatrix_of_isSeparable, isDensityMatrix_bellState, not_isPPT_bellState,
+      successWeight_eq_trace, successWeight_nonneg, trace_swappedState, swappedUnnormalized_apply,
+      and swappedUnnormalized_product, reproduces all twelve upstream API theorems verbatim.
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Matthias Christandl, Alexander Müller-Hermes, Michael M. Wolf, Satvik Singh, Ion Nechita, Asher Peres, Michał Horodecki, Paweł Horodecki, Ryszard Horodecki, and Stanisław L. Woronowicz.

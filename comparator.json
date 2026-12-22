@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OpenQuantumProblem38.partialTransposeRight_involutive",
+    "OpenQuantumProblem38.isSeparable_kronecker",
+    "OpenQuantumProblem38.isPPT_of_isSeparable",
+    "OpenQuantumProblem38.isDensityMatrix_of_isSeparable",
+    "OpenQuantumProblem38.isDensityMatrix_bellState",
+    "OpenQuantumProblem38.not_isPPT_bellState",
+    "OpenQuantumProblem38.successWeight_eq_trace",
+    "OpenQuantumProblem38.successWeight_nonneg",
+    "OpenQuantumProblem38.trace_swappedState",
+    "OpenQuantumProblem38.swappedUnnormalized_apply",
+    "OpenQuantumProblem38.swappedUnnormalized_product",
+    "OpenQuantumProblem38.swappedUnnormalized_choiMatrix",
+    "OpenQuantumProblem38.ppt_squared_conjecture.variants.dim_two",
+    "OpenQuantumProblem38.ppt_squared_conjecture.variants.channel_square_dim_two",
+    "OpenQuantumProblem38.ppt_squared_conjecture.variants.two_outer",
+    "OpenQuantumProblem38.ppt_squared_conjecture.variants.subqubit",
+    "OpenQuantumProblem38.ppt_squared_conjecture.variants.swapping_two_outer",
+    "OpenQuantumProblem38.ppt_squared_conjecture.variants.singh_nechita_duc",
+    "OpenQuantumProblem38.ppt_squared_conjecture.variants.singh_nechita_covariant",
+    "OpenQuantumProblem38.ppt_squared_conjecture.variants.ccnr_realignment_ceiling"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
