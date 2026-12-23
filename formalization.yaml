@@ -22,8 +22,10 @@ project:
     by combining the matrix-product factorization R(C_{Psi o Phi}) = R(C_Phi) R(C_Psi), the middle-
     system marginal trace identity Tr(C_{Psi o Phi}) = Tr(Tr_A(C_Phi) (Tr_C C_Psi)^T), and
     epsilon-regularized positive-semidefinite operator-contraction bounds from C_Phi, C_Phi^{T_B},
-    C_Psi, C_Psi^{T_C} >= 0; whether this general non-unital arbitrary-dimension (a, b, c) PPT-
-    composition CCNR bound has previously appeared in the literature is unknown (novelty unknown).
+    C_Psi, C_Psi^{T_C} >= 0 (derived and formalized in Lean 4 by Gemini Carbon in Google
+    Antigravity under Tyler Wildberger's direction; whether this general non-unital
+    arbitrary-dimension (a, b, c) PPT-composition CCNR bound has previously appeared in the
+    literature is unknown — novelty unknown).
   authors:
   - Tyler Wildberger
   license: Apache-2.0
@@ -102,12 +104,14 @@ related_formalizations:
 status:
   scope: >-
     Complete unconditional proofs of all twenty comparator-selected theorems in OpenQuantumProblem38
-    over stock Mathlib v4.36.0 (0 placeholders, 0 custom axioms, 0 compiler trust escapes). The
-    unrestricted general-map qutrit case PPTCompositionConjecture 3 3 3 (which relies on projective
-    Bézout intersection for rank-4 3x3 PPT states), the high-dimensional counterexamples in
-    dimensions 10 and 21, and the open unrestricted dimension-4 case PPTCompositionConjecture 4 4 4
-    are outside the scope of this package (except insofar as singh_nechita_covariant and
-    ccnr_realignment_ceiling hold in all dimensions d including d = 3, 4, 10, 21).
+    over stock Mathlib v4.36.0 (0 placeholders, 0 custom axioms, 0 compiler trust escapes). Covers
+    qubit and arbitrary-middle-dimension qubit-outer PPT composition and entanglement swapping
+    (PPTCompositionConjecture 2 2 2, PPTSquareConjecture 2, PPTCompositionConjecture 2 b 2,
+    sub-qubit wire factoring, and qubit-outer PPTSwappingConjecture), Singh & Nechita's (2022)
+    arbitrary-dimension covariant PPT² theorems for all {DUC, CDUC} x {DUC, CDUC} pairs on M_d(C),
+    the universal all-dimension CCNR realignment ceiling, and all twelve upstream API lemmas;
+    unrestricted general-map PPTCompositionConjecture d d d for d >= 3 is outside the scope of
+    this formalization.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -121,9 +125,12 @@ automation:
     - Gemini Carbon
     framework: Google Antigravity
     tool_setup: >-
-      Lean 4.36.0 stock-Mathlib formalization verified via local compile-time Audit.lean axiom and
-      Challenge-vs-Solution declaration-skeleton parity check, check_comparator_parity.lean constant
-      AST check, and external leanchecker --fresh Solution kernel replay.
+      Under Tyler Wildberger's direction, Gemini Carbon (running in Google Antigravity) drafted and
+      iteratively debugged all Lean 4.36.0 proof modules over stock Mathlib, formulated and proved
+      the arbitrary-dimension CCNR realignment trace-norm ceiling in OQP38RealignmentCeiling.lean,
+      and executed verification checks (compile-time Audit.lean axiom and declaration-skeleton
+      parity check, check_comparator_parity.lean constant AST check, and external leanchecker
+      --fresh Solution kernel replay).
 fidelity:
   divergences: []
 review:
@@ -186,14 +193,15 @@ alignment:
     note: >-
       Extends singh_nechita_duc via matrix-transpose conjugation to all four {DUC, CDUC} x {DUC, CDUC}
       combinations on M_d(C) for every finite dimension d.
-  - source: 'Author-derived CCNR / Realignment PPT² ceiling extending Chen–Wu (2003, arXiv:quant-ph/0205017) and Rudolph (2005, arXiv:quant-ph/0202124) (novelty unknown)'
+  - source: 'CCNR / Realignment PPT² ceiling extending Chen–Wu (2003, arXiv:quant-ph/0205017) and Rudolph (2005, arXiv:quant-ph/0202124) (derived in this formalization; novelty unknown)'
     lean: OpenQuantumProblem38.ppt_squared_conjecture.variants.ccnr_realignment_ceiling
     module: Solution
     status: proved
     note: >-
       Proves traceNorm (realign (choiMatrix (Psi.comp Phi))) <= (choiMatrix (Psi.comp Phi)).trace.re
-      for all finite dimensions (a, b, c) and all PPT maps Phi, Psi. Derived in
-      OQP38RealignmentCeiling.lean by factoring realign (compChoi C_Phi C_Psi) = realign C_Phi *
+      for all finite dimensions (a, b, c) and all PPT maps Phi, Psi. Formulated and formalized in
+      OQP38RealignmentCeiling.lean by Gemini Carbon (in Google Antigravity, directed and reviewed
+      by Tyler Wildberger) by factoring realign (compChoi C_Phi C_Psi) = realign C_Phi *
       realign C_Psi, rewriting Tr(compChoi C_Phi C_Psi) = Tr(Tr_A(C_Phi) * (Tr_C C_Psi)^T), and
       bounding the singular-value trace norm via epsilon-regularized middle-system marginal inverse
       square roots using both CP and partial-transpose positivity of C_Phi and C_Psi. Extends the
