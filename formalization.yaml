@@ -15,8 +15,15 @@ project:
     (2) Singh & Nechita's (2022, Annales Henri Poincaré 23, 3311–3329, arXiv:2011.03809) arbitrary-
     dimension PPT-squared theorem for all diagonal-unitary covariant (DUC / Choi-type) and conjugate
     diagonal-unitary covariant (CDUC) PPT maps on M_d(C) for every d >= 0 (including d = 3 and the
-    open dimension d = 4), and (3) the universal all-dimension Computable Cross-Norm / Realignment
-    (CCNR) PPT-squared separability ceiling ||R(C_{Psi o Phi})||_* <= Re Tr(C_{Psi o Phi}).
+    open dimension d = 4), and (3) a universal all-dimension Computable Cross-Norm / Realignment
+    (CCNR) PPT-squared separability ceiling ||R(C_{Psi o Phi})||_* <= Re Tr(C_{Psi o Phi}) across
+    arbitrary finite dimensions (a, b, c). This CCNR composition inequality extends the Chen-Wu
+    (2003) and Rudolph (2005) cross-norm / realignment separability criterion and was derived here
+    by combining the matrix-product factorization R(C_{Psi o Phi}) = R(C_Phi) R(C_Psi), the middle-
+    system marginal trace identity Tr(C_{Psi o Phi}) = Tr(Tr_A(C_Phi) (Tr_C C_Psi)^T), and
+    epsilon-regularized positive-semidefinite operator-contraction bounds from C_Phi, C_Phi^{T_B},
+    C_Psi, C_Psi^{T_C} >= 0; whether this general non-unital arbitrary-dimension (a, b, c) PPT-
+    composition CCNR bound has previously appeared in the literature is unknown (novelty unknown).
   authors:
   - Tyler Wildberger
   license: Apache-2.0
@@ -55,6 +62,30 @@ sources:
   note: >-
     Formulates the entanglement-swapping and PPT map composition conjectures, noting low-dimensional
     positive cases alongside structured covariant families and open dimension d = 4.
+- title: 'A matrix realignment method for recognizing entanglement'
+  authors:
+  - Kai Chen
+  - Ling-An Wu
+  type: paper
+  relationship: extends
+  id: https://arxiv.org/abs/quant-ph/0205017
+  location: 'Quantum Information & Computation, Vol. 3, No. 3 (2003), pp. 193–202'
+  note: >-
+    Introduces the matrix realignment (reshuffling) trace-norm separability criterion ||R(rho)||_* <= 1
+    for normalized separable bipartite states, which ccnr_realignment_ceiling extends unconditionally
+    to the unnormalized Choi operator of arbitrary composed PPT linear maps Psi o Phi.
+- title: 'Further results on the cross norm criterion for separability'
+  authors:
+  - Oliver Rudolph
+  type: paper
+  relationship: extends
+  id: https://arxiv.org/abs/quant-ph/0202124
+  location: 'Quantum Information Processing, Vol. 4 (2005), pp. 219–239'
+  note: >-
+    Establishes the computable cross-norm (CCNR) separability criterion ||R(X)||_* <= Tr(X) on
+    separable positive operators X, providing the necessary separability threshold satisfied here by
+    every composed PPT Choi matrix choiMatrix (Psi.comp Phi) (novelty of the general non-unital
+    arbitrary-dimension PPT-composition inequality is unknown).
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/OpenQuantumProblems/38.lean
   relationship: formalizes_conjecture_from
@@ -155,13 +186,20 @@ alignment:
     note: >-
       Extends singh_nechita_duc via matrix-transpose conjugation to all four {DUC, CDUC} x {DUC, CDUC}
       combinations on M_d(C) for every finite dimension d.
-  - source: 'Universal all-dimension CCNR / Realignment PPT² separability ceiling'
+  - source: 'Author-derived CCNR / Realignment PPT² ceiling extending Chen–Wu (2003, arXiv:quant-ph/0205017) and Rudolph (2005, arXiv:quant-ph/0202124) (novelty unknown)'
     lean: OpenQuantumProblem38.ppt_squared_conjecture.variants.ccnr_realignment_ceiling
     module: Solution
     status: proved
     note: >-
       Proves traceNorm (realign (choiMatrix (Psi.comp Phi))) <= (choiMatrix (Psi.comp Phi)).trace.re
-      for all finite dimensions (a, b, c) and all PPT maps Phi, Psi.
+      for all finite dimensions (a, b, c) and all PPT maps Phi, Psi. Derived in
+      OQP38RealignmentCeiling.lean by factoring realign (compChoi C_Phi C_Psi) = realign C_Phi *
+      realign C_Psi, rewriting Tr(compChoi C_Phi C_Psi) = Tr(Tr_A(C_Phi) * (Tr_C C_Psi)^T), and
+      bounding the singular-value trace norm via epsilon-regularized middle-system marginal inverse
+      square roots using both CP and partial-transpose positivity of C_Phi and C_Psi. Extends the
+      Chen–Wu / Rudolph CCNR separability criterion; whether this general non-unital arbitrary-
+      dimension (a, b, c) inequality for composed PPT maps appeared previously in print is unknown
+      (novelty unknown).
   - source: 'Upstream OpenQuantumProblem38 API & swapping lemmas (12 theorems from FormalConjectures/OpenQuantumProblems/38.lean lines 89–245)'
     lean: OpenQuantumProblem38.swappedUnnormalized_choiMatrix
     module: Solution
